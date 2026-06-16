@@ -36,7 +36,6 @@ run_size.sh
 *.swo
 *.bak
 
-# Docker 自身
+# Docker 自身（这些文件不被 Dockerfile 引用，安全排除）
 .dockerignore
 docker-compose.yml
-docker-entrypoint.sh
