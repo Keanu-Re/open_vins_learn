@@ -1,0 +1,42 @@
+# 版本控制
+.git
+.gitignore
+.github
+
+# 构建产物
+build/
+Build/
+cmake-build-*/
+install/
+log/
+
+# IDE 配置
+.idea/
+.vscode/
+.clang-format
+*.*~
+
+# 文档
+docs/
+Doxyfile
+Doxyfile-mcss
+doc/
+
+# 旧的 Dockerfile（已被新的 Dockerfile 替代）
+Dockerfile_ros1_*
+Dockerfile_ros2_*
+
+# 脚本工具（构建时不需要）
+run_copyright.sh
+run_format.sh
+run_size.sh
+
+# 操作系统临时文件
+*.swp
+*.swo
+*.bak
+
+# Docker 自身
+.dockerignore
+docker-compose.yml
+docker-entrypoint.sh
