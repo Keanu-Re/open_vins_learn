@@ -41,9 +41,9 @@ services:
     environment:
       # X11 显示设置
       - DISPLAY=${DISPLAY}
-      # NVIDIA GPU 加速（需安装 nvidia-container-toolkit）
-      - NVIDIA_VISIBLE_DEVICES=all
-      - NVIDIA_DRIVER_CAPABILITIES=all
+      # NVIDIA GPU 加速（需安装 nvidia-container-toolkit，取消注释启用）
+      # - NVIDIA_VISIBLE_DEVICES=all
+      # - NVIDIA_DRIVER_CAPABILITIES=all
       # ROS2 域 ID（多机器人场景可配置）
       - ROS_DOMAIN_ID=${ROS_DOMAIN_ID:-0}
       # Qt X11 兼容（避免共享内存冲突）
@@ -58,14 +58,15 @@ services:
     # ============================================================
     # GPU 加速（需安装 nvidia-container-toolkit）
     # ============================================================
-    # 如未安装 nvidia-container-toolkit，可注释掉此段
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
+    # WSL2 中如无可用 GPU，需注释掉以下配置，否则容器启动失败。
+    # 有 GPU 时取消注释即可启用。
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
 
     # ============================================================
     # 资源限制
